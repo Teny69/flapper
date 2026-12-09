@@ -1,50 +1,103 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# The Flying Flapper Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Vanilla Web und Apps Script
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+- Code MUST aus reinem HTML, CSS und JavaScript sowie Google Apps Script bestehen.
+- Frameworks (React, Vue, Angular usw.), Build-Schritte, Bundler und npm-Abhängigkeiten
+  sind NICHT erlaubt.
+- Jede Seite MUST direkt so lauffähig sein, wie sie im Repo liegt (statisches Hosting oder
+  Apps-Script-Web-App).
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+Begründung: Die App ist klein, soll ohne Werkzeugkette wartbar bleiben und muss in Apps Script
+eingebettet funktionieren.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Handy zuerst
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- Jede Oberfläche MUST zuerst für Smartphones im Hochformat gestaltet und dort geprüft werden
+  (Referenzbreite 375 px).
+- Die App MUST als Home-Bildschirm-App (PWA mit Manifest und Service Worker) nutzbar bleiben.
+- Bedienelemente MUST mit dem Daumen gut treffbar sein (mindestens 44 × 44 px).
+- Desktop ist eine Erweiterung, nie der Ausgangspunkt.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Begründung: Die Gäste des Krimidinners nutzen die App am Abend auf ihrem Handy.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Art-déco-Stil der 1920er
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- Gestaltung MUST dem Art-déco-Look der Gatsby- und Flapper-Zeit folgen: Gold, Schwarz und
+  Creme, geometrische Ornamente, Schriften im Stil der 1920er.
+- Neue Seiten MUST sich optisch an Einladungen und Spielerzentrale anlehnen, damit alles wie
+  aus einem Guss wirkt.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Begründung: Die App ist Teil der Inszenierung und soll die Stimmung des Abends tragen.
+
+### IV. Nichts geht live ohne Tonys Go (NICHT VERHANDELBAR)
+
+- Keine Änderung darf ohne Tonys ausdrückliche Freigabe veröffentlicht, deployt oder in eine
+  aktive Apps-Script-Bereitstellung übernommen werden.
+- Merges in `main` erfolgen nur durch Tony oder nach seinem ausdrücklichen Go.
+
+Begründung: Spieler sehen jede Live-Änderung sofort. Ein falscher Stand kann das Spiel verraten
+oder stören.
+
+### V. Keine Geheimnisse im öffentlichen Repo (NICHT VERHANDELBAR)
+
+- PINs, Rätsellösungen, Täterauflösung, Spielleiter-Inhalte, API-Schlüssel, Tokens und
+  Deployment-IDs mit Zugriffsrechten MUST NOT ins Repo gelangen.
+- Solche Werte MUST in Apps-Script-Eigenschaften (Script Properties) oder an anderen privaten
+  Orten liegen.
+- Jeder PR MUST vor dem Merge auf versehentlich eingecheckte Geheimnisse geprüft werden.
+
+Begründung: Das Repo kann öffentlich einsehbar sein. Ein Spoiler oder ein geleakter Schlüssel
+lässt sich nicht zurücknehmen.
+
+### VI. Nichts löschen, Änderungen nur über Branch und PR
+
+- Bestehende Dateien, Inhalte und Funktionen MUST NOT ohne Tonys ausdrückliche Zustimmung
+  gelöscht oder überschrieben werden.
+- Jede Änderung MUST auf einem eigenen Branch entstehen und per Pull Request eingereicht werden.
+- Direkte Pushes auf `main` sowie Force-Pushes und History-Umschreibungen auf geteilten
+  Branches sind verboten.
+
+Begründung: Tony braucht alle bisherigen Materialien weiterhin. Branches und PRs halten jeden
+Schritt nachvollziehbar und umkehrbar.
+
+### VII. Barrierefreiheit
+
+- Text MUST gut lesbar sein: Fließtext mindestens 16 px, Kontrast mindestens 4,5:1 (WCAG AA),
+  auch auf Gold- und Schwarztönen.
+- Bilder mit Inhalt MUST einen Alternativtext haben, Bedienelemente eine erkennbare Beschriftung.
+- Zierschriften sind nur für Überschriften erlaubt, nicht für längere Texte.
+
+Begründung: Alle Gäste sollen auch bei gedämpftem Licht und kleinem Bildschirm mitspielen können.
+
+## Technische Rahmenbedingungen
+
+- Hosting: statische Dateien (PWA-Startseite) plus Google-Apps-Script-Web-App
+  (Spielerzentrale), eingebettet oder verlinkt.
+- Externe Ressourcen (Schriften, Bilder) SHOULD lokal im Repo liegen oder aus vertrauenswürdigen
+  Quellen stammen. Neue Drittanbieter-Skripte brauchen Tonys Zustimmung.
+- Die App MUST ohne Anmeldung bei Drittdiensten für Spieler nutzbar bleiben, abgesehen von dem,
+  was Apps Script selbst erfordert.
+
+## Entwicklungsablauf und Qualitätsprüfung
+
+- Ablauf: Spec Kit (`/speckit-specify` → `/speckit-plan` → `/speckit-tasks` →
+  `/speckit-implement`) auf einem eigenen Branch, danach ein Pull Request.
+- Jeder PR MUST enthalten: kurze Beschreibung auf Deutsch, Hinweis auf gelöschte oder geänderte
+  Dateien (Ziel: keine gelöschten), und bei sichtbaren Änderungen einen Handy-Screenshot.
+- Vor dem PR MUST geprüft werden: Darstellung auf Handybreite, keine Fehler in der Browser-Konsole,
+  keine Geheimnisse im Diff, Art-déco-Stil eingehalten.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- Diese Constitution hat Vorrang vor allen anderen Arbeitsgewohnheiten im Projekt.
+- Änderungen an der Constitution erfolgen nur über `/speckit-constitution`, per PR und mit Tonys
+  Freigabe.
+- Versionierung nach SemVer: MAJOR für entfernte oder neu definierte Grundregeln, MINOR für neue
+  Grundregeln oder Abschnitte, PATCH für Klarstellungen und Wortlaut.
+- Jeder PR und jeder Spec-Kit-Plan MUST die Einhaltung der Grundregeln prüfen. Abweichungen
+  müssen begründet und von Tony freigegeben werden.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-09
