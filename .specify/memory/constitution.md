@@ -72,6 +72,18 @@ Schritt nachvollziehbar und umkehrbar.
 
 Begründung: Alle Gäste sollen auch bei gedämpftem Licht und kleinem Bildschirm mitspielen können.
 
+### VIII. Immer mit ECC und Spec Kit arbeiten
+
+- Jede Arbeit am Projekt MUST mit Spec Kit erfolgen: neue Funktionen und Änderungen laufen über
+  `/speckit-specify`, `/speckit-plan`, `/speckit-tasks` und `/speckit-implement`.
+- Dabei MUST immer zusätzlich der Skill „ecc“ (Everything Claude Code) genutzt werden, mit
+  seinen Agenten, Skills und Befehlen für Planung, Code-Review, Tests und Sicherheitsprüfung.
+- Ist ECC in einer Sitzung nicht installiert oder nicht verfügbar, MUST das vor Arbeitsbeginn
+  gemeldet werden, statt stillschweigend ohne ECC weiterzuarbeiten.
+
+Begründung: Ein fester, gleichbleibender Arbeitsablauf sorgt für nachvollziehbare und geprüfte
+Ergebnisse.
+
 ## Technische Rahmenbedingungen
 
 - Hosting: statische Dateien (PWA-Startseite) plus Google-Apps-Script-Web-App
@@ -100,4 +112,4 @@ Begründung: Alle Gäste sollen auch bei gedämpftem Licht und kleinem Bildschir
 - Jeder PR und jeder Spec-Kit-Plan MUST die Einhaltung der Grundregeln prüfen. Abweichungen
   müssen begründet und von Tony freigegeben werden.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-09
+**Version**: 1.1.0 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-10
