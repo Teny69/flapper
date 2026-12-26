@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Der Dienstplan</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="stil.css">
+<style>table{width:100%;border-collapse:collapse;table-layout:fixed;margin:18px 0;font:600 14px Josefin,sans-serif}thead td{width:21%}th{font-weight:600;padding:4px 0;text-align:left}thead th{text-align:center}
+td{padding:2px}td button{width:100%;height:46px;padding:0;font-size:22px}td button.rot{background:#8c1c1c;color:#fff}.weg{width:100%;margin-top:18px}</style>
+</head>
+<body>
+<main>
+<header>FÜR ALLE<h1>Der Dienstplan</h1></header>
+<div class="blatt">
+<p>Tippt auf ein Feld, um einen Posten einzutragen. Euer Stand bleibt auf diesem Handy gespeichert.</p>
+<table><thead><tr><td></td><th>21:00</th><th>21:30</th><th>22:00</th><th>22:30</th><th>23:00</th></tr></thead><tbody></tbody></table>
+<p class="klein">1&nbsp;Eingang · 2&nbsp;Garderobe · 3&nbsp;Tische · 4&nbsp;Bühne · 5&nbsp;Bar<br>0&nbsp;bedeutet: war nicht auf dem Posten.<br>Rot bedeutet: Der Posten ist in der Reihe oder Spalte doppelt.</p>
+<button class="weg">Alles löschen</button>
+</div>
+<footer>FLYING FLAPPER · 1925</footer>
+</main>
+<script>const T=document.querySelector("tbody"),K="leererPosten",N=["Rosie","Dolly","Walter","Eddie","Hank"];let S=Array(25).fill("");
+try{const x=JSON.parse(localStorage.getItem(K));if(Array.isArray(x)&&x.length===25)S=x}catch(e){}
+const B=[];N.forEach((n,r)=>{const z=T.insertRow(),h=document.createElement("th");h.textContent=n;z.append(h);for(let c=0;c<5;c++){const i=r*5+c,b=document.createElement("button");b.onclick=()=>{const w=["","1","2","3","4","5","0"];S[i]=w[(w.indexOf(S[i])+1)%7];zeig()};z.insertCell().append(b);B[i]=b}});
+function zeig(){B.forEach((b,i)=>{const v=S[i];b.textContent=v||"·";b.setAttribute("aria-label",N[i/5|0]+", Feld "+(i%5+1)+": "+(v||"leer"));b.classList.toggle("rot",!!v&&v!=="0"&&S.some((x,j)=>j!==i&&x===v&&((j/5|0)===(i/5|0)||j%5===i%5)))});try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+document.querySelector(".weg").onclick=()=>{S=Array(25).fill("");zeig()};zeig();</script>
+</body>
+</html>

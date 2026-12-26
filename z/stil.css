@@ -1,0 +1,15 @@
+@font-face{font-family:Limelight;src:url(limelight.woff2)}
+@font-face{font-family:Josefin;src:url(josefin.woff2);font-weight:100 700}
+@font-face{font-family:Garamond;src:url(garamond-kursiv.woff2);font-style:italic;font-weight:400 800}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#1b1c24,#0c0d12 75%) #0c0d12;color:#3b2513;font:italic 500 20px/1.4 Garamond,Georgia,serif;padding:22px 14px 34px}
+main{max-width:480px;margin:0 auto}
+header{text-align:center;color:#c9a552;font:600 12px Josefin,sans-serif;letter-spacing:.32em;margin-bottom:18px}
+h1{font:400 32px/1.15 Limelight,serif;color:#e0bd68;letter-spacing:.02em;margin-top:8px}
+.blatt{background:radial-gradient(ellipse at center,#ead9ae 40%,#cda96c 100%);border:1px solid #b8923f;outline:1px solid #8a6d2e;outline-offset:6px;padding:24px 20px;box-shadow:0 14px 30px rgba(0,0,0,.6)}
+.blatt p+p{margin-top:14px}
+.mitte{text-align:center}
+.klein{font:500 15px/1.4 Josefin,sans-serif}
+button{font:600 16px/1.2 Josefin,sans-serif;color:#3b2513;background:#f6edd3;border:2px solid #5b3c1f;border-radius:0;padding:12px 4px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #8c1c1c;outline-offset:2px}
+footer{text-align:center;color:#a88a45;font:600 12px Josefin,sans-serif;letter-spacing:.24em;margin-top:28px}

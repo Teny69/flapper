@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Das Namensschild</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="stil.css">
+<style>.sn{display:flex;gap:2px;margin:24px 0}.sn button{flex:1;min-width:0;padding:0;border:0;background:#f6edd3;box-shadow:0 2px 5px rgba(40,20,5,.5)}.sn button.an{outline:3px solid #8c1c1c;transform:translateY(-8px)}.sn canvas{display:block;width:100%}</style>
+</head>
+<body>
+<main>
+<header>BEWEISSTÜCK<h1>Das Namensschild</h1></header>
+<div class="blatt">
+<p>Der Mann mit dem Zahnstocher hat sein Namensschild in der Tür verloren. Setzt es wieder zusammen.</p>
+<div class="sn" aria-label="Neun Schnipsel des Namensschilds"></div>
+<p class="klein">Tippt zwei Schnipsel an, um sie zu tauschen.</p>
+</div>
+<footer>FLYING FLAPPER · 1925</footer>
+</main>
+<script>const N=9,O=[4,7,1,8,3,0,6,2,5],S=document.querySelector(".sn");let wahl=null;
+document.fonts.load("700 78px Josefin").then(()=>{O.forEach((k,p)=>{const b=document.createElement("button"),c=document.createElement("canvas");c.width=76;c.height=128;const g=c.getContext("2d");
+g.fillStyle="#3b2513";g.font="700 78px Josefin";g.textAlign="center";g.textBaseline="middle";g.fillText("WALTER BRIGGS",342-k*76,68);
+b.setAttribute("aria-label","Schnipsel "+(p+1));b.append(c);b.onclick=()=>{if(!wahl){wahl=b;b.classList.add("an");return}
+wahl.classList.remove("an");if(wahl!==b){const m=document.createElement("i");wahl.replaceWith(m);b.replaceWith(wahl);m.replaceWith(b)}wahl=null};S.append(b)})});</script>
+</body>
+</html>

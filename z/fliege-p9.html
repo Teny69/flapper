@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Drei an der Bar</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="stil.css">
+<style>ul{padding-left:22px;margin:14px 0}li{margin-bottom:6px}
+.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.bar b{font:600 14px Josefin,sans-serif;text-align:center}</style>
+</head>
+<body>
+<main>
+<header>MARY LOUISE HARRIS<h1>Drei an der Bar</h1></header>
+<div class="blatt">
+<p>Vor der Schicht saßen <b>Walter, Eddie und Hank</b> nebeneinander an der Bar. Einer trug eine <b>rote Fliege</b>, aber wer?</p>
+<ul><li>Jeder trank etwas anderes: Milch, Kaffee oder Limonade.</li><li>In der Mitte saß der mit dem Kaffee.</li><li>Eddie trank Milch.</li><li>Hank saß nicht in der Mitte.</li><li>Der mit der Fliege saß direkt neben dem mit dem Kaffee. Milch mag er nicht.</li></ul>
+<p class="klein">Tippt auf die Felder, um Namen, Getränk und Fliege auszuprobieren.</p>
+<div class="bar"></div>
+</div>
+<footer>FLYING FLAPPER · 1925</footer>
+</main>
+<script>const W=[["Name?","Walter","Eddie","Hank"],["Getränk?","Milch","Kaffee","Limonade"],["Fliege?","rote Fliege","keine Fliege"]],B=document.querySelector(".bar");
+["Links","Mitte","Rechts"].forEach(t=>{const e=document.createElement("b");e.textContent=t;B.append(e)});
+W.forEach(w=>{for(let i=0;i<3;i++){let n=0;const k=document.createElement("button");k.textContent=w[0];k.onclick=()=>{n=(n+1)%w.length;k.textContent=w[n]};B.append(k)}});</script>
+</body>
+</html>
